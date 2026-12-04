@@ -1,11 +1,16 @@
 <?php
 
 require_once "Produk.php";
-
-use Produk\produk;
+require_once "ProdukElektronik.php";
 
 // Membuat object
-$produk = new produk("P0001", "Laptop", 10000000, 5);
+$produk = new \Produk\ProdukElektronik(
+    "P0001",
+    "Laptop",
+    10000000,
+    5,
+    "2 Tahun"
+);
 
 // Hasil
 echo "Kode Produk: " . $produk->getKode();
@@ -18,6 +23,9 @@ echo "Harga: Rp. " . $produk->getHarga();
 echo "<br>";
 
 echo "Stok: " . $produk->getStok();
+echo "<br>";
+
+echo "Garansi: " . $produk->getGaransi();
 echo "<br>";
 
 echo "Pajak: " . $produk->pajak() . "%";

@@ -1,15 +1,15 @@
 <?php
-
 namespace Produk;
 
-class produk {
+class Produk {
 
-    // Property (Encapsulation)
+    // Property
     private string $kode;
     private string $nama;
     private int $harga;
     private int $stok;
 
+    // Constant
     public const PAJAK = 0.11;
 
     // Constructor
