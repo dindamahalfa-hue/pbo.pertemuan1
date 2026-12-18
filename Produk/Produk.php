@@ -1,7 +1,9 @@
 <?php
 namespace Produk;
 
-class Produk {
+require_once __DIR__ . '/ProdukInterface.php';
+
+class Produk implements ProdukInterface {
 
     // Property
     private string $kode;
@@ -13,7 +15,12 @@ class Produk {
     public const PAJAK = 0.11;
 
     // Constructor
-    public function __construct(string $kode, string $nama, int $harga, int $stok) {
+    public function __construct(
+        string $kode,
+        string $nama,
+        int $harga,
+        int $stok
+    ) {
         $this->kode = $kode;
         $this->nama = $nama;
         $this->harga = $harga;
@@ -42,8 +49,13 @@ class Produk {
         return self::PAJAK * 100;
     }
 
+    // Method kategori
+    public function getKategori(): string {
+        return "Produk Umum";
+    }
+
     // Method total harga
-    public function total() {
+    public function total(): float {
         return $this->harga + ($this->harga * self::PAJAK);
     }
 }
